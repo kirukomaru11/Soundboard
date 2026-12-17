@@ -173,8 +173,8 @@ class Context(Gtk.PopoverMenu):
 
 class Window(Window):
     box = GObject.Property(type=Adw.WrapBox)
-    no_results_status = GObject.Property(type=Adw.StatusPage)
-    empty_status = GObject.Property(type=Adw.StatusPage)
+    no_results_status = GObject.Property(type=StatusPage)
+    empty_status = GObject.Property(type=StatusPage)
     context = GObject.Property(type=Context)
     search = GObject.Property(type=Gtk.SearchEntry)
     search_button = GObject.Property(type=Gtk.ToggleButton)
@@ -204,8 +204,8 @@ class Window(Window):
         self.box = Adw.WrapBox(child_spacing=6, line_spacing=6)
         self.box.add_css_class("main")
         sw.set_child(self.box)
-        self.empty_status = Adw.StatusPage(title="No Sounds", icon_name="audio-speakers-symbolic")
-        self.no_results_status = Adw.StatusPage(visible=False, title="No Results", icon_name="edit-find-symbolic")
+        self.empty_status = StatusPage(title="No Sounds", icon_name="audio-speakers-symbolic")
+        self.no_results_status = StatusPage(visible=False, title="No Results", icon_name="edit-find-symbolic")
         overlay.add_overlay(self.empty_status)
         overlay.add_overlay(self.no_results_status)
         self.set_properties(default_width=600, default_height=600)
