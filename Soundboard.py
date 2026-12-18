@@ -90,7 +90,7 @@ class SoundWidget(Gtk.Button):
         if not sound.name: return basename(sound.uri) if (sound.uri.startswith("file://") or not "://" in sound.uri) else sound.uri
         return sound.name
 
-class Editor(Adw.Dialog):
+class Editor(PopupDialog):
     sound = GObject.Property(type=Sound)
     def __init__(self, e=None):
         group = RowsGroup()
@@ -99,7 +99,7 @@ class Editor(Adw.Dialog):
         toolbar = ToolbarView(content=page)
         header = HeaderBar()
         toolbar.add_top_bar(header)
-        super().__init__(title=e.uri if e else "New Sound", content_height=264, content_width=360, child=Adw.ToastOverlay(child=toolbar))
+        super().__init__(title=e.uri if e else "New Sound", default_height=264, default_width=360, content=toolbar)
         self.sound = e
         self.uri = URIRow(title="URI", multiple=False)
         self.name_row = EntryRow(title="Name")
@@ -114,12 +114,13 @@ class Editor(Adw.Dialog):
             header.pack_start(Button(css_classes=["destructive-action"], icon_name="user-trash", tooltip_text="Delete", callback=self.__class__.delete))
         else:
             header.pack_start(Button(css_classes=["suggested-action"], icon_name="list-add", tooltip_text="Add", callback=self.__class__.add))
+        header.pack_end(PopupDialogButton())
         for i in (self.uri, self.name_row, self.hidden): group.add(i)
-        self.present(Window.current)
+        self.present()
 
     @staticmethod
     def changed(w, p=None):
-        self = w.get_ancestor(Editor)
+        self = Editor.get_self(w)
         if not self or not w.get_mapped(): return
         if w == self.hidden:
             self.sound.hidden = w.get_active()
@@ -140,7 +141,7 @@ class Editor(Adw.Dialog):
 
     @staticmethod
     def delete(b):
-        self = b.get_ancestor(Editor)
+        self = Editor.get_self(b)
         if not self: return
         p = Prompt(heading=f"Delete {self.get_title()}?", callback=self.__class__.do_actually_delete)
         p.editor = self
@@ -148,7 +149,7 @@ class Editor(Adw.Dialog):
 
     @staticmethod
     def add(b):
-        self = b.get_ancestor(Editor)
+        self = Editor.get_self(b)
         if not self: return
         n = self.uri.get_text()
         if not n: return Toast("Empty URI")
