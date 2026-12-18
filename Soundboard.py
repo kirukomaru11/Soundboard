@@ -93,7 +93,7 @@ class SoundWidget(Gtk.Button):
 class Editor(Adw.Dialog):
     sound = GObject.Property(type=Sound)
     def __init__(self, e=None):
-        group = Adw.PreferencesGroup()
+        group = RowsGroup()
         page = GroupsPage()
         page.add(group)
         toolbar = ToolbarView(content=page)
@@ -172,7 +172,7 @@ class Context(Gtk.PopoverMenu):
         if action == "Edit" and getattr(widget, "sound"): Editor(widget.sound)
 
 class Window(Window):
-    box = GObject.Property(type=Adw.WrapBox)
+    box = GObject.Property(type=WrapBox)
     no_results_status = GObject.Property(type=StatusPage)
     empty_status = GObject.Property(type=StatusPage)
     context = GObject.Property(type=Context)
@@ -201,7 +201,7 @@ class Window(Window):
         header.pack_end(Button(t=Gtk.MenuButton, menu_model=Menu({"!a": Menu({"Show Hidden": "show-hidden"}), "!b": Menu({"Quit": "quit"}), "!c": App.default.default_menu}), icon_name="open-menu", tooltip_text="Menu"))
         self.search_button = Button(t=Gtk.ToggleButton, icon_name="edit-find", tooltip_text="Find", callback=self.__class__.show_search)
         header.pack_end(self.search_button)
-        self.box = Adw.WrapBox(child_spacing=6, line_spacing=6)
+        self.box = WrapBox(child_spacing=6, line_spacing=6)
         self.box.add_css_class("main")
         sw.set_child(self.box)
         self.empty_status = StatusPage(title="No Sounds", icon_name="audio-speakers-symbolic")
