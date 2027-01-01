@@ -184,7 +184,7 @@ class Window(Window):
     sound_widget = GObject.Property(type=SoundWidget)
     drop_target_gtypes = (SoundWidget,)
     def __init__(self):
-        sw = Gtk.ScrolledWindow()
+        sw = ScrolledWindow()
         overlay = Gtk.Overlay(child=sw)
         toolbar = ToolbarView(content=overlay)
         header = HeaderBar()
